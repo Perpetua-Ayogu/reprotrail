@@ -3,418 +3,221 @@
 
 **A Personal Debugging Journal for Developers**
 
-ReproTrail is a full-stack web application that helps developers document errors, track troubleshooting attempts, and save working solutions for future reference.
+ReproTrail is a full-stack web application I built to help developers keep track of errors, troubleshooting attempts, and solutions in one place.
 
-Instead of losing useful fixes in terminal history, scattered notes, or browser tabs, developers can build a searchable record of problems they have encountered and how they solved them.
+Instead of fixing an error and struggling to remember the solution later, developers can save the problem, the code involved, and what worked.
 
-> **Project Status:** Work in Progress  
-> Flatiron School Full-Stack Software Engineering Capstone
+**Project:** Flatiron School Project 3 — Full-Stack Application with Authentication
 
-## Why ReproTrail?
+**Status:** Core MVP completed and tested locally.
 
-As developers, we frequently encounter errors while building applications. Sometimes, we spend hours debugging an issue, finally solve it, and later encounter the same problem without remembering exactly how we fixed it.
+## Why I Built ReproTrail
 
-ReproTrail is designed to solve this problem by providing a personal debugging journal where developers can:
+Sometimes you can spend hours debugging an error, finally solve it, and encounter the same problem again weeks later.
 
-- Document errors they encounter.
-- Save relevant code snippets and error messages.
-- Record different troubleshooting attempts.
-- Track issues from Open to Resolved.
-- Save successful solutions for future reference.
-- Build a personal knowledge base of debugging experiences.
-
-The goal is to make debugging more organized and help developers avoid repeatedly solving the same problems.
+I built ReproTrail to make it easier for developers to keep their debugging experiences organized and return to solutions whenever they need them.
 
 ## Features
 
-### Authentication
+### User Authentication
 
 - User registration
-- Secure password hashing
 - Login and logout
+- Secure password hashing
 - Flask session-based authentication
-- Protected API routes
+- Protected routes
 - User-specific debugging records
 
 ### Issue Management
 
-- Create debugging issues
+- Create new debugging issues
 - View saved issues
-- Edit existing issues
+- Update existing issues
 - Delete issues
 - Track issue status
+- Save error messages and code snippets
+- Document final solutions
 
-Each issue can contain:
+Issues can be marked as Open, In Progress, or Resolved.
 
-- Issue title
-- Project name
-- Programming language
-- Description
-- Error message
-- Code snippet
-- Status
-- Final solution
-- Creation and update timestamps
+### Dashboard
+
+The dashboard allows users to:
+
+- View their total number of issues
+- See open and resolved issue counts
+- Access recent issues
+- Navigate to their saved debugging records
 
 ### Troubleshooting Steps
 
-The backend models and API routes are being developed to support:
+The backend includes API endpoints for creating, viewing, editing, and deleting troubleshooting steps.
 
-- Recording attempted fixes
-- Saving the outcome of each attempt
-- Viewing troubleshooting history
-- Updating troubleshooting steps
-- Deleting troubleshooting steps
+Each step belongs to a specific debugging issue and can record the attempted fix and its outcome.
 
-The frontend integration for this feature is still in progress.
+The current GitHub frontend focuses on issue creation and management. A separate troubleshooting-step interface can be added later.
 
-## Technology Stack
+## Technologies Used
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React, Vite, React Router, CSS |
-| Backend | Python, Flask |
-| ORM | Flask-SQLAlchemy |
-| Database | PostgreSQL |
-| Authentication | Flask Sessions, Werkzeug |
-| API | REST API with JSON |
-| Version Control | Git and GitHub |
+| Frontend | Backend | Database |
+| --- | --- | --- |
+| React | Python | PostgreSQL |
+| Vite | Flask | SQLAlchemy |
+| React Router | Flask-SQLAlchemy | |
+| CSS | Werkzeug | |
 
-## Application Architecture
+## How ReproTrail Works
 
-The application follows a client-server architecture.
+1. A user creates an account or logs in.
+2. Flask verifies authentication.
+3. The user opens their dashboard.
+4. They can create a debugging issue.
+5. The issue is saved in PostgreSQL.
+6. They can view, update, or delete their issues.
+7. They can record final solutions for future reference.
 
-1. The user interacts with the React frontend.
-2. React sends HTTP requests to the Flask API.
-3. Flask validates the requests and checks authentication.
-4. Flask-SQLAlchemy interacts with PostgreSQL.
-5. PostgreSQL stores and retrieves application data.
-6. Flask returns JSON responses to React.
-7. React updates the user interface.
-
-```text
-React Frontend
-      |
-      v
-   Flask API
-      |
-      v
-Flask-SQLAlchemy
-      |
-      v
-  PostgreSQL
-```
-
-## Database Models
+## Database Structure
 
 ReproTrail uses three main models.
 
 ### User
-
-Stores registered user information.
-
-Fields:
-
-- id
-- username
-- email
-- password_hash
-
-A user can create and manage multiple debugging issues.
+Stores account information.
 
 ### Issue
-
-Stores information about a debugging problem.
-
-Fields:
-
-- id
-- user_id
-- title
-- description
-- project_name
-- programming_language
-- error_message
-- code_snippet
-- status
-- final_solution
-- created_at
-- updated_at
-
-Each issue belongs to one user.
+Stores debugging problems, error messages, code snippets, statuses, and solutions.
 
 ### TroubleshootingStep
+Stores troubleshooting attempts and their outcomes.
 
-Stores debugging attempts associated with an issue.
+Relationships:
 
-Fields:
+- One User can have many Issues.
+- One Issue can have many TroubleshootingSteps.
 
-- id
-- issue_id
-- step
-- outcome
-- created_at
-- updated_at
+## Installation
 
-Each troubleshooting step belongs to one issue.
-
-### Relationships
-
-```text
-User
- |
- | One-to-Many
- v
-Issue
- |
- | One-to-Many
- v
-TroubleshootingStep
-```
-
-This structure allows users to maintain their own private debugging histories.
-
-## Getting Started
-
-### Prerequisites
-
-Before running the application, ensure you have:
-
-- Python and pip
-- Node.js and npm
-- PostgreSQL
-- Git
-
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Perpetua-Ayogu/reprotrail.git
 cd reprotrail
 ```
 
-### 2. Set Up the Backend
-
-Navigate to the backend folder:
+### Backend Setup
 
 ```bash
 cd backend
-```
-
-Create a Python virtual environment:
-
-```bash
 python3 -m venv .venv
-```
-
-Activate the virtual environment:
-
-```bash
 source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Configure PostgreSQL
+Create a PostgreSQL database named `reprotrail`.
 
-Make sure PostgreSQL is running.
-
-Create a database called `reprotrail`.
-
-If PostgreSQL command-line tools are available:
-
-```bash
-createdb reprotrail
-```
-
-Alternatively, if PostgreSQL is accessible through Python and your user has permission to create databases:
-
-```bash
-python -c 'import psycopg; conn = psycopg.connect("dbname=postgres", autocommit=True); conn.execute("CREATE DATABASE reprotrail"); conn.close()'
-```
-
-Create a `.env` file inside the backend directory.
-
-Example:
+Create a `.env` file inside the backend directory:
 
 ```env
 DATABASE_URL=postgresql+psycopg:///reprotrail
-SECRET_KEY=replace-with-a-long-random-secret
+SECRET_KEY=your-secure-random-secret
 ```
 
-Generate your own secure secret key. Do not commit the `.env` file to GitHub.
+The example database URL assumes PostgreSQL allows a connection from your local operating-system account. Adjust it for your own configuration.
 
-The example database URL assumes your PostgreSQL installation allows connections using your operating-system account.
+Never commit your `.env` file to GitHub.
 
-### 4. Initialize Database Tables
-
-For a new local database, run:
+Initialize the database:
 
 ```bash
 python setup_db.py
 ```
 
-This creates the database tables using the SQLAlchemy models.
-
-Note: `db.create_all()` does not update existing table structures. Database migrations will be needed for future schema changes.
-
-### 5. Start the Flask Backend
+Start the backend:
 
 ```bash
 python run.py
 ```
 
-The Flask development server runs at:
+The Flask backend runs at:
 
 http://127.0.0.1:5001
 
-Health check endpoint:
+### Frontend Setup
 
-http://127.0.0.1:5001/api/health
-
-### 6. Set Up the React Frontend
-
-Open another terminal.
-
-From the project root:
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Open the application at:
+Open:
 
 http://localhost:5173
-
-During local development, Vite forwards `/api` requests to the Flask backend.
 
 ## API Endpoints
 
 ### Authentication
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/api/signup` | Register a user |
-| POST | `/api/login` | Authenticate a user |
-| POST | `/api/logout` | Log out a user |
-| GET | `/api/me` | Get current user |
+| Method | Endpoint |
+| --- | --- |
+| POST | /api/signup |
+| POST | /api/login |
+| POST | /api/logout |
+| GET | /api/me |
 
 ### Issues
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/issues` | Retrieve user's issues |
-| POST | `/api/issues` | Create an issue |
-| GET | `/api/issues/:id` | Retrieve an issue |
-| PUT | `/api/issues/:id` | Update an issue |
-| DELETE | `/api/issues/:id` | Delete an issue |
+| Method | Endpoint |
+| --- | --- |
+| GET | /api/issues |
+| POST | /api/issues |
+| GET | /api/issues/:id |
+| PUT | /api/issues/:id |
+| DELETE | /api/issues/:id |
 
 ### Troubleshooting Steps
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/api/troubleshooting_steps` | Create a step |
-| GET | `/api/issues/:id/troubleshooting_steps` | Retrieve issue steps |
-| GET | `/api/troubleshooting_steps/:id` | Retrieve one step |
-| PUT | `/api/troubleshooting_steps/:id` | Update a step |
-| DELETE | `/api/troubleshooting_steps/:id` | Delete a step |
+| Method | Endpoint |
+| --- | --- |
+| POST | /api/troubleshooting_steps |
+| GET | /api/issues/:id/troubleshooting_steps |
+| GET | /api/troubleshooting_steps/:id |
+| PUT | /api/troubleshooting_steps/:id |
+| DELETE | /api/troubleshooting_steps/:id |
 
-Some endpoints and integration flows are still being tested.
+## Testing and Project Status
 
-## Development Progress
+I have completed and tested the core MVP locally, including authentication and issue management.
 
-### Completed or Implemented
+The application is currently designed to run locally and has not been publicly deployed.
 
-- [x] Initial project setup
-- [x] React and Vite configuration
-- [x] Flask backend setup
-- [x] PostgreSQL database configuration
-- [x] User model
-- [x] Issue model
-- [x] TroubleshootingStep model
-- [x] Signup and login forms
-- [x] Password hashing implementation
-- [x] Flask session authentication routes
-- [x] Dashboard components
-- [x] React Router navigation
-- [x] Issue CRUD API implementation
-- [x] Issue forms and detail components
+## Challenges and What I Learned
 
-### Still to Complete
+Building ReproTrail helped me understand how React, Flask, and PostgreSQL work together in a full-stack application.
 
-- [ ] Complete authentication integration testing
-- [ ] Fully test Issue CRUD operations
-- [ ] Connect troubleshooting steps to the frontend
-- [ ] Test troubleshooting step CRUD
-- [ ] Implement issue search
-- [ ] Add filtering by programming language and status
-- [ ] Improve form validation
-- [ ] Improve responsive styling
-- [ ] Add automated backend and frontend tests
-- [ ] Improve error handling
-- [ ] Prepare deployment
-- [ ] Complete capstone presentation and reflection
-
-## Future Enhancements
-
-The following features are ideas for future development and are not part of the initial capstone scope.
-
-### AI-Powered Debugging Suggestions
-
-Use previously saved debugging solutions to suggest relevant fixes when users encounter similar problems.
-
-### VS Code Extension
-
-Allow developers to save selected error messages and code snippets directly from Visual Studio Code into ReproTrail.
-
-## Security Considerations
-
-ReproTrail uses password hashing rather than storing plaintext passwords.
-
-Flask sessions manage user authentication.
-
-Backend routes are designed to restrict issue access to the user who owns each record.
-
-Environment variables are used to keep database credentials and secret keys outside the source code.
-
-Before production deployment, additional security work will include:
-
-- CSRF protection
-- Secure cookie configuration
-- Production secret management
-- Database migrations
-- Additional security testing
-
-## Project Purpose
-
-ReproTrail is being developed as a full-stack software engineering capstone project.
-
-The project provides hands-on experience with:
+I also gained more experience with:
 
 - React components and state management
-- React Router
-- Controlled forms
-- REST API development
-- Python and Flask
-- SQLAlchemy ORM
-- PostgreSQL and relational databases
-- User authentication
-- Database relationships
+- Building REST APIs
+- Authentication and password hashing
+- PostgreSQL database relationships
 - CRUD operations
-- Frontend and backend integration
+- Debugging frontend and backend errors
+- Connecting the frontend to a database through Flask
 
-## Project Status
+## Future Improvements
 
-**ReproTrail is currently under development.**
+- A dedicated troubleshooting-step interface
+- Search and filtering
+- AI-powered debugging suggestions
+- VS Code integration
+- Additional automated tests
+- Production deployment
 
-The project will continue to be improved as the remaining functionality is implemented, integrated, and tested.
+## Author
+
+Built by Perpetua Ayogu as part of Flatiron School Project 3.
+
+GitHub:
+https://github.com/Perpetua-Ayogu
